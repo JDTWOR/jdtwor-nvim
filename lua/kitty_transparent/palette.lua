@@ -1,64 +1,83 @@
---- Paleta central: fondo transparente + acentos vivos (alta saturación).
+--- Paleta central: fondo transparente + acentos vivos.
 local M = {}
 
+--- Fondo de referencia: el que se ve en Kitty detrás del texto. Solo se usa
+--- para calcular tintes; el tema nunca lo pinta en `Normal`.
+M.base = "#11111b"
+
+--- Mezcla `color` sobre `base`. `alpha` va de 0 (base) a 1 (color).
+---@param color string
+---@param alpha number
+---@param base? string
+---@return string
+function M.blend(color, alpha, base)
+  base = base or M.base
+  local function channel(i)
+    local a = tonumber(color:sub(i, i + 1), 16)
+    local b = tonumber(base:sub(i, i + 1), 16)
+    return math.floor(alpha * a + (1 - alpha) * b + 0.5)
+  end
+  return string.format("#%02x%02x%02x", channel(2), channel(4), channel(6))
+end
+
 M.colors = {
-  bg = "NONE",
-  bg_dark = "#070510",
-  bg_light = "#241f38",
+  -- Texto, de más a menos presencia
+  fg = "#e2e4e6",
+  fg_dim = "#a8adb4",
+  comment = "#8089a0",
+  fg_muted = "#7a808a",
+  line_nr = "#565f6e",
+  border = "#4a5170",
+  whitespace = "#3b4058",
+  guide = "#2a2e3d",
 
-  fg = "#f7f4ff",
-  gray = "#9d96c4",
+  -- Superficies
+  black = "#15161a",
+  surface = "#1a1c26",
+  cursorline = "#1f2230",
+  raised = "#262a3e",
+  selection = "#363b54",
 
-  -- Tokens base (compat)
-  red = "#ff5c8a",
-  green = "#3dffc4",
-  yellow = "#ffe566",
-  blue = "#38b6ff",
-  magenta = "#ea80fc",
-  cyan = "#18ffff",
+  -- Acentos
+  red = "#f7768e",
+  green = "#9ece6a",
+  yellow = "#e0af68",
+  blue = "#7aa2f7",
+  magenta = "#bb9af7",
+  cyan = "#7dcfff",
+  orange = "#ff9e64",
+  teal = "#73daca", -- reservado para el foco: selección, pestaña activa, modo normal
+  pink = "#ff88c8",
 
-  none = "NONE",
+  error = "#ff5c6c",
+  warn = "#e0af68",
+  info = "#7aa2f7",
+  hint = "#1abc9c",
+  ok = "#9ece6a",
 
-  -- Acentos “eléctricos” (sintaxis)
-  keyword = "#ff4f7d",
-  type_main = "#ffe135",
-  type_builtin = "#ffb300",
-  type_def = "#ff8c42",
-  string_lit = "#00ffb3",
-
-  -- Funciones / métodos: definición vs llamada (máximo contraste con el fg)
-  func_def = "#00f0ff",
-  func_call = "#d4ff4a",
-  method_def = "#5dff9a",
-  method_call = "#ff9f1a",
-  constructor = "#ff4081",
-
-  -- Compat (UI que aún usa c.func / c.method)
-  func = "#00f0ff",
-  method = "#5dff9a",
-
-  annotation = "#ff0ab8",
-  parameter = "#00ffc6",
-  variable = "#d8c8ff",
-  comment = "#5cdbff",
-  operator = "#ffdd2e",
-  property = "#df73ff",
-  field = "#8dffc8",
-  import_col = "#ff9100",
-  namespace_col = "#fff15c",
-  module_col = "#ff6b35",
-
-  -- Editor chrome
-  line_nr = "#5c6d8c",
-  line_nr_cur = "#ffea6b",
-  visual = "#2d4fc9",
-  pmenu_sel = "#00d4ff",
-
-  -- Diagnostics
-  diag_error = "#ff2d6a",
-  diag_warn = "#ffd000",
-  diag_info = "#00d4ff",
-  diag_hint = "#7dffff",
+  -- cterm: índices ANSI
+  t = {
+    fg = 254,
+    fg_dim = 248,
+    fg_muted = 244,
+    comment = 246,
+    line_nr = 242,
+    border = 240,
+    whitespace = 238,
+    guide = 236,
+    selection = 237,
+    cursorline = 235,
+    red = 197,
+    green = 114,
+    yellow = 221,
+    blue = 111,
+    magenta = 183,
+    cyan = 117,
+    white = 7,
+    orange = 215,
+    teal = 79,
+    pink = 212,
+  },
 }
 
 return M

@@ -45,6 +45,14 @@ dynamic_background_opacity yes
 
 Neovim no dibuja color de fondo en `Normal`; lo que se ve detrás lo controla la terminal.
 
+## Plugins
+
+Incluye estilos para blink.cmp, snacks.nvim, flash.nvim, which-key, gitsigns, noice, telescope, render-markdown y endpoint.nvim, además de los colores de la terminal integrada.
+
+El tema de lualine se detecta solo con `theme = "auto"`.
+
+Los colores se cambian en `lua/kitty_transparent/palette.lua`.
+
 ## GitHub
 
 Si aún no enlazaste el remoto:
