@@ -39,7 +39,8 @@ El nombre del colorscheme sigue siendo **`kitty_transparent`** (`:colorscheme ki
 | Colorscheme | Carácter |
 | --- | --- |
 | `kitty_transparent` | Tonos fríos, la original |
-| `kitty_dracula` | Viva, con mucho contraste |
+| `kitty_dracula` | Viva, con un punto de neón |
+| `kitty_neon` | La misma, más saturada |
 | `kitty_mocha` | Pastel, a juego con Catppuccin Mocha |
 | `kitty_rose` | Cálida, basada en Rosé Pine |
 | `kitty_kanagawa` | Tranquila, con tonos tierra |

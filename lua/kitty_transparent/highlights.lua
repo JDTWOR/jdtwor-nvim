@@ -134,7 +134,7 @@ function M.setup(c)
   -- ─── Treesitter (0.9+) ────────────────────────────────────
   hl("@comment", { link = "Comment" })
   hl("@comment.documentation", { link = "Comment" })
-  hl("@variable", { fg = c.fg, bg = none, ctermfg = c.t.fg, ctermbg = none })
+  hl("@variable", { fg = c.variable, bg = none, ctermfg = c.t.variable, ctermbg = none })
   hl("@variable.builtin", { fg = c.constant, bg = none, ctermfg = c.t.constant, ctermbg = none })
   hl("@variable.parameter", { fg = c.param, bg = none, italic = true, ctermfg = c.t.param, ctermbg = none })
   hl("@constant", { link = "Constant" })
@@ -248,6 +248,10 @@ function M.setup(c)
   }) do
     hl("@lsp.type." .. kind, { link = group })
   end
+  -- Lo que puede cambiar en Rust (`mut`): solo subrayado, el color no se toca.
+  for _, kind in ipairs({ "variable", "parameter" }) do
+    hl("@lsp.typemod." .. kind .. ".mutable.rust", { underline = true, sp = c.fg_muted, cterm = { underline = true } })
+  end
   -- `http.StatusOK`: solo gopls sabe que no es un campo.
   hl("@lsp.typemod.variable.readonly.go", { link = "@constant" })
   hl("LspInlayHint", { fg = c.fg_muted, bg = none, ctermfg = c.t.fg_muted, ctermbg = none })
@@ -353,7 +357,7 @@ function M.setup(c)
     TypeParameter = "type",
     Unit = "green",
     Value = "constant",
-    Variable = "fg",
+    Variable = "variable",
   }) do
     hl("BlinkCmpKind" .. kind, { fg = c[color], ctermfg = c.t[color] })
   end
