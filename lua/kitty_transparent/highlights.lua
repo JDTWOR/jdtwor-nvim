@@ -79,36 +79,36 @@ function M.setup(c)
 
   -- ─── Sintaxis (vim) ───────────────────────────────────────
   hl("Comment", { fg = c.comment, bg = none, italic = true, ctermfg = c.t.comment, ctermbg = none })
-  hl("Constant", { fg = c.orange, bg = none, ctermfg = c.t.orange, ctermbg = none })
-  hl("String", { fg = c.green, bg = none, italic = true, ctermfg = c.t.green, ctermbg = none })
+  hl("Constant", { fg = c.constant, bg = none, ctermfg = c.t.constant, ctermbg = none })
+  hl("String", { fg = c.string, bg = none, ctermfg = c.t.string, ctermbg = none })
   hl("Character", { link = "String" })
-  hl("Number", { fg = c.orange, bg = none, ctermfg = c.t.orange, ctermbg = none })
+  hl("Number", { fg = c.constant, bg = none, ctermfg = c.t.constant, ctermbg = none })
   hl("Boolean", { link = "Number" })
   hl("Float", { link = "Number" })
 
-  hl("Identifier", { fg = c.pink, bg = none, ctermfg = c.t.pink, ctermbg = none })
-  hl("Function", { fg = c.blue, bg = none, bold = false, ctermfg = c.t.blue, ctermbg = none })
+  hl("Identifier", { fg = c.field, bg = none, ctermfg = c.t.field, ctermbg = none })
+  hl("Function", { fg = c.func, bg = none, bold = false, ctermfg = c.t.func, ctermbg = none })
 
-  hl("Statement", { fg = c.magenta, bg = none, ctermfg = c.t.magenta, ctermbg = none })
+  hl("Statement", { fg = c.keyword, bg = none, ctermfg = c.t.keyword, ctermbg = none })
   hl("Conditional", { link = "Statement" })
   hl("Repeat", { link = "Statement" })
   hl("Label", { link = "Statement" })
-  hl("Operator", { fg = c.cyan, bg = none, ctermfg = c.t.cyan, ctermbg = none })
+  hl("Operator", { fg = c.operator, bg = none, ctermfg = c.t.operator, ctermbg = none })
   hl("Keyword", { link = "Statement" })
   hl("Exception", { link = "Statement" })
 
-  hl("PreProc", { fg = c.magenta, bg = none, ctermfg = c.t.magenta, ctermbg = none })
+  hl("PreProc", { fg = c.keyword, bg = none, ctermfg = c.t.keyword, ctermbg = none })
   hl("Include", { link = "PreProc" })
   hl("Define", { link = "PreProc" })
-  hl("Macro", { link = "PreProc" })
+  hl("Macro", { fg = c.macro, bg = none, ctermfg = c.t.macro, ctermbg = none })
   hl("PreCondit", { link = "PreProc" })
 
-  hl("Type", { fg = c.yellow, bg = none, ctermfg = c.t.yellow, ctermbg = none })
+  hl("Type", { fg = c.type, bg = none, ctermfg = c.t.type, ctermbg = none })
   hl("StorageClass", { link = "Type" })
   hl("Structure", { link = "Type" })
   hl("Typedef", { link = "Type" })
 
-  hl("Special", { fg = c.cyan, bg = none, ctermfg = c.t.cyan, ctermbg = none })
+  hl("Special", { fg = c.escape, bg = none, ctermfg = c.t.escape, ctermbg = none })
   hl("SpecialChar", { link = "Special" })
   hl("Tag", { link = "Special" })
   hl("Delimiter", { fg = c.fg_dim, bg = none, ctermfg = c.t.fg_dim, ctermbg = none })
@@ -125,7 +125,7 @@ function M.setup(c)
 
   hl(
     "MatchParen",
-    { fg = c.cyan, bg = "#2d3a5e", bold = true, sp = c.cyan, underline = true, ctermfg = c.t.cyan, ctermbg = 236 }
+    { fg = c.cyan, bg = c.selection, bold = true, sp = c.cyan, underline = true, ctermfg = c.t.cyan, ctermbg = 236 }
   )
 
   hl("Directory", { fg = c.blue, bg = none, ctermfg = c.t.blue, ctermbg = none })
@@ -133,39 +133,44 @@ function M.setup(c)
 
   -- ─── Treesitter (0.9+) ────────────────────────────────────
   hl("@comment", { link = "Comment" })
-  hl("@comment.documentation", { fg = c.comment, bg = none, italic = true, ctermfg = c.t.comment, ctermbg = none })
+  hl("@comment.documentation", { link = "Comment" })
   hl("@variable", { fg = c.fg, bg = none, ctermfg = c.t.fg, ctermbg = none })
-  hl("@variable.builtin", { fg = c.orange, italic = true, ctermfg = c.t.orange, ctermbg = none })
-  hl("@variable.parameter", { fg = c.cyan, italic = true, ctermfg = c.t.cyan, ctermbg = none })
+  hl("@variable.builtin", { fg = c.constant, bg = none, ctermfg = c.t.constant, ctermbg = none })
+  hl("@variable.parameter", { fg = c.param, bg = none, italic = true, ctermfg = c.t.param, ctermbg = none })
   hl("@constant", { link = "Constant" })
-  hl("@constant.builtin", { fg = c.orange, italic = true, ctermfg = c.t.orange, ctermbg = none })
+  hl("@constant.builtin", { link = "Constant" })
   hl("@constant.macro", { link = "Define" })
-  hl("@module", { fg = c.yellow, bg = none, ctermfg = c.t.yellow, ctermbg = none })
-  hl("@label", { fg = c.magenta, bg = none, ctermfg = c.t.magenta, ctermbg = none })
+  hl("@module", { fg = c.module, bg = none, ctermfg = c.t.module, ctermbg = none })
+  hl("@label", { fg = c.keyword, bg = none, ctermfg = c.t.keyword, ctermbg = none })
   hl("@string", { link = "String" })
-  hl("@string.regexp", { fg = c.orange, bg = none, bold = true, ctermfg = c.t.orange, ctermbg = none })
-  hl("@string.escape", { fg = c.pink, bold = true, ctermfg = c.t.pink, ctermbg = none })
+  hl("@string.documentation", { link = "Comment" })
+  hl("@string.regexp", { fg = c.constant, bg = none, ctermfg = c.t.constant, ctermbg = none })
+  hl("@string.escape", { fg = c.escape, bg = none, ctermfg = c.t.escape, ctermbg = none })
   hl("@string.special", { link = "SpecialChar" })
   hl("@character", { link = "Character" })
   hl("@character.special", { link = "SpecialChar" })
   hl("@boolean", { link = "Boolean" })
   hl("@number", { link = "Number" })
   hl("@type", { link = "Type" })
-  hl("@type.builtin", { fg = c.yellow, italic = true, ctermfg = c.t.yellow, ctermbg = none })
+  hl("@type.builtin", { link = "Type" })
   hl("@type.definition", { link = "Typedef" })
-  hl("@attribute", { fg = c.cyan, bg = none, bold = true, ctermfg = c.t.cyan, ctermbg = none })
-  hl("@property", { fg = c.pink, bg = none, ctermfg = c.t.pink, ctermbg = none })
+  hl("@attribute", { fg = c.macro, bg = none, ctermfg = c.t.macro, ctermbg = none })
+  hl("@property", { fg = c.field, bg = none, ctermfg = c.t.field, ctermbg = none })
+  hl("@variable.member", { link = "@property" })
   hl("@function", { link = "Function" })
-  hl("@function.builtin", { fg = c.blue, italic = true, ctermfg = c.t.blue, ctermbg = none })
+  hl("@function.builtin", { link = "Function" })
   hl("@function.call", { link = "Function" })
   hl("@function.method", { link = "Function" })
   hl("@function.macro", { link = "Macro" })
-  hl("@constructor", { fg = c.blue, bold = true, ctermfg = c.t.blue, ctermbg = none })
+  -- `new Error()` y `HTTPException()` son tipos; en Go y Lua la consulta marca otra cosa.
+  hl("@constructor", { link = "@type" })
+  hl("@constructor.go", { link = "@function" })
+  hl("@constructor.lua", { link = "@punctuation.bracket" })
   hl("@operator", { link = "Operator" })
   hl("@keyword", { link = "Keyword" })
   hl("@keyword.coroutine", { link = "Keyword" })
-  hl("@keyword.function", { fg = c.magenta, italic = true, ctermfg = c.t.magenta, ctermbg = none })
-  hl("@keyword.operator", { link = "Operator" })
+  hl("@keyword.function", { link = "Keyword" })
+  hl("@keyword.operator", { link = "Keyword" }) -- `not`, `in`, `as`
   hl("@keyword.import", { link = "Include" })
   hl("@keyword.type", { link = "Keyword" })
   hl("@keyword.modifier", { link = "Keyword" })
@@ -190,31 +195,64 @@ function M.setup(c)
   hl("@markup.link.url", { fg = c.cyan, underline = true, italic = true, ctermfg = c.t.cyan, ctermbg = none })
   hl("@markup.raw", { fg = c.green, bg = none, ctermfg = c.t.green, ctermbg = none })
   hl("@markup.list", { fg = c.magenta, bg = none, bold = true, ctermfg = c.t.magenta, ctermbg = none })
-  hl("@diff.plus", { fg = c.ok, bg = "#1e2a1e", ctermfg = c.t.green, ctermbg = 22 })
-  hl("@diff.minus", { fg = c.error, bg = "#2a1e1e", ctermfg = c.t.red, ctermbg = 52 })
-  hl("@diff.delta", { fg = c.yellow, bg = "#2a281e", ctermfg = c.t.yellow, ctermbg = 58 })
-  hl("@tag", { fg = c.red, bg = none, ctermfg = c.t.red, ctermbg = none })
-  hl("@tag.attribute", { fg = c.yellow, italic = true, ctermfg = c.t.yellow, ctermbg = none })
+  hl("@diff.plus", { fg = c.ok, bg = palette.blend(c.ok, 0.14), ctermfg = c.t.green, ctermbg = 22 })
+  hl("@diff.minus", { fg = c.error, bg = palette.blend(c.error, 0.14), ctermfg = c.t.red, ctermbg = 52 })
+  hl("@diff.delta", { fg = c.yellow, bg = palette.blend(c.yellow, 0.14), ctermfg = c.t.yellow, ctermbg = 58 })
+  hl("@tag", { fg = c.func, bg = none, ctermfg = c.t.func, ctermbg = none })
+  hl("@tag.attribute", { fg = c.type, bg = none, ctermfg = c.t.type, ctermbg = none })
   hl("@tag.delimiter", { fg = c.fg_dim, bg = none, ctermfg = c.t.fg_dim, ctermbg = none })
 
   -- ─── LSP semántico ────────────────────────────────────────
-  hl("@lsp.type.namespace", { link = "@module" })
-  hl("@lsp.type.type", { link = "@type" })
-  hl("@lsp.type.class", { link = "@type" })
-  hl("@lsp.type.enum", { link = "@type" })
-  hl("@lsp.type.interface", { link = "@type" })
-  hl("@lsp.type.struct", { link = "@type" })
-  hl("@lsp.type.typeParameter", { link = "@type.definition" })
-  hl("@lsp.type.parameter", { link = "@variable.parameter" })
-  hl("@lsp.type.variable", { link = "@variable" })
-  hl("@lsp.type.property", { link = "@property" })
-  hl("@lsp.type.enumMember", { link = "@constant" })
-  hl("@lsp.type.function", { link = "@function" })
-  hl("@lsp.type.method", { link = "@function.method" })
-  hl("@lsp.type.keyword", { link = "@keyword" })
-  hl("@lsp.type.macro", { link = "Macro" })
-  hl("@lsp.mod.readonly", { italic = true })
-  hl("@lsp.mod.typeHint", { link = "@type" })
+  -- El LSP pinta encima de treesitter y llega más tarde. Solo se le da color
+  -- donde sabe algo más; el resto queda vacío para que nada cambie al cargar.
+  for _, kind in ipairs({
+    "variable",
+    "keyword",
+    "comment",
+    "string",
+    "number",
+    "boolean",
+    "operator",
+    "modifier",
+    "regexp",
+    "unresolvedReference",
+  }) do
+    hl("@lsp.type." .. kind, {})
+  end
+  for _, mod in ipairs({ "readonly", "typeHint", "deprecated" }) do
+    hl("@lsp.mod." .. mod, {})
+  end
+  for kind, group in pairs({
+    namespace = "@module",
+    type = "@type",
+    class = "@type",
+    enum = "@type",
+    interface = "@type",
+    struct = "@type",
+    typeAlias = "@type",
+    typeParameter = "@type",
+    builtinType = "@type.builtin",
+    selfTypeKeyword = "@type.builtin",
+    parameter = "@variable.parameter",
+    selfKeyword = "@variable.builtin",
+    property = "@property",
+    enumMember = "@constant",
+    const = "@constant",
+    static = "@constant",
+    ["function"] = "@function",
+    method = "@function.method",
+    macro = "@function.macro",
+    decorator = "@attribute",
+    escapeSequence = "@string.escape",
+    formatSpecifier = "@punctuation.special",
+  }) do
+    hl("@lsp.type." .. kind, { link = group })
+  end
+  -- `http.StatusOK`: solo gopls sabe que no es un campo.
+  hl("@lsp.typemod.variable.readonly.go", { link = "@constant" })
+  hl("LspInlayHint", { fg = c.fg_muted, bg = none, ctermfg = c.t.fg_muted, ctermbg = none })
+  hl("LspCodeLens", { link = "LspInlayHint" })
+  hl("LspReferenceText", { bg = c.raised, ctermbg = 236 })
 
   -- ─── Diagnostics ──────────────────────────────────────────
   hl("DiagnosticError", { fg = c.error, bg = none, bold = true, ctermfg = c.t.red, ctermbg = none })
@@ -230,6 +268,8 @@ function M.setup(c)
   hl("DiagnosticUnderlineWarn", { undercurl = true, sp = c.warn, cterm = { undercurl = true } })
   hl("DiagnosticUnderlineInfo", { undercurl = true, sp = c.info, cterm = { undercurl = true } })
   hl("DiagnosticUnderlineHint", { undercurl = true, sp = c.hint, cterm = { undercurl = true } })
+  -- Sin usar: conserva su color, para no parecer un comentario.
+  hl("DiagnosticUnnecessary", { underdotted = true, sp = c.fg_muted, cterm = { underdotted = true } })
   hl("DiagnosticUnderlineOk", { undercurl = true, sp = c.ok, cterm = { undercurl = true } })
 
   hl("DiagnosticFloatingError", { link = "DiagnosticError" })
@@ -245,10 +285,10 @@ function M.setup(c)
   hl("DiagnosticSignOk", { fg = c.ok, bg = none, ctermfg = c.t.green, ctermbg = none })
 
   -- ─── Diff / Git ───────────────────────────────────────────
-  hl("DiffAdd", { fg = c.ok, bg = "#1e2a1e", ctermfg = c.t.green, ctermbg = 22 })
-  hl("DiffChange", { fg = c.yellow, bg = "#2a281e", ctermfg = c.t.yellow, ctermbg = 58 })
-  hl("DiffDelete", { fg = c.error, bg = "#2a1e1e", ctermfg = c.t.red, ctermbg = 52 })
-  hl("DiffText", { fg = c.teal, bg = "#1e2a2a", bold = true, ctermfg = c.t.teal, ctermbg = 23 })
+  hl("DiffAdd", { fg = c.ok, bg = palette.blend(c.ok, 0.14), ctermfg = c.t.green, ctermbg = 22 })
+  hl("DiffChange", { fg = c.yellow, bg = palette.blend(c.yellow, 0.14), ctermfg = c.t.yellow, ctermbg = 58 })
+  hl("DiffDelete", { fg = c.error, bg = palette.blend(c.error, 0.14), ctermfg = c.t.red, ctermbg = 52 })
+  hl("DiffText", { fg = c.teal, bg = palette.blend(c.teal, 0.14), bold = true, ctermfg = c.t.teal, ctermbg = 23 })
 
   hl("Added", { link = "DiffAdd" })
   hl("Changed", { link = "DiffChange" })
@@ -289,31 +329,31 @@ function M.setup(c)
   hl("BlinkCmpKind", { fg = c.fg_dim, ctermfg = c.t.fg_dim })
 
   for kind, color in pairs({
-    Class = "yellow",
+    Class = "type",
     Color = "cyan",
-    Constant = "orange",
-    Constructor = "blue",
-    Enum = "yellow",
-    EnumMember = "orange",
+    Constant = "constant",
+    Constructor = "type",
+    Enum = "type",
+    EnumMember = "constant",
     Event = "yellow",
-    Field = "pink",
+    Field = "field",
     File = "blue",
     Folder = "blue",
-    Function = "blue",
-    Interface = "yellow",
-    Keyword = "magenta",
-    Method = "blue",
-    Module = "yellow",
-    Operator = "cyan",
-    Property = "pink",
+    Function = "func",
+    Interface = "type",
+    Keyword = "keyword",
+    Method = "func",
+    Module = "module",
+    Operator = "operator",
+    Property = "field",
     Reference = "magenta",
     Snippet = "teal",
-    Struct = "yellow",
+    Struct = "type",
     Text = "fg_dim",
-    TypeParameter = "yellow",
+    TypeParameter = "type",
     Unit = "green",
-    Value = "orange",
-    Variable = "pink",
+    Value = "constant",
+    Variable = "fg",
   }) do
     hl("BlinkCmpKind" .. kind, { fg = c[color], ctermfg = c.t[color] })
   end
@@ -349,13 +389,6 @@ function M.setup(c)
   hl("FlashMatch", { fg = c.cyan, bg = c.selection, ctermfg = c.t.cyan, ctermbg = c.t.selection })
   hl("FlashCurrent", { link = "IncSearch" })
   hl("FlashLabel", { fg = c.black, bg = c.pink, bold = true, ctermfg = 16, ctermbg = c.t.pink })
-
-  -- endpoint.nvim
-  hl("EndpointGET", { fg = c.green, bold = true, ctermfg = c.t.green })
-  hl("EndpointPOST", { fg = c.blue, bold = true, ctermfg = c.t.blue })
-  hl("EndpointPUT", { fg = c.orange, bold = true, ctermfg = c.t.orange })
-  hl("EndpointPATCH", { fg = c.yellow, bold = true, ctermfg = c.t.yellow })
-  hl("EndpointDELETE", { fg = c.red, bold = true, ctermfg = c.t.red })
 
   -- ─── Markdown ─────────────────────────────────────────────
   -- Un color por nivel, con el mismo tono muy tenue de fondo.

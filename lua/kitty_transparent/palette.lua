@@ -20,7 +20,7 @@ function M.blend(color, alpha, base)
   return string.format("#%02x%02x%02x", channel(2), channel(4), channel(6))
 end
 
-M.colors = {
+local base = {
   -- Texto, de más a menos presencia
   fg = "#e2e4e6",
   fg_dim = "#a8adb4",
@@ -46,8 +46,23 @@ M.colors = {
   magenta = "#bb9af7",
   cyan = "#7dcfff",
   orange = "#ff9e64",
-  teal = "#73daca", -- reservado para el foco: selección, pestaña activa, modo normal
+  teal = "#73daca", -- foco (selección, pestaña activa, modo normal) y macros
   pink = "#ff88c8",
+
+  -- Código que acompaña: los mismos tonos, más suaves
+  field = "#eba0c8", -- `user.email`
+  param = "#a8d8f0", -- parámetros
+  module = "#8fa3c8", -- `axum::extract::`
+  operator = "#6fa8c4",
+
+  -- Código que buscas con la vista
+  string = "#9ece6a",
+  type = "#e0af68",
+  func = "#7aa2f7",
+  keyword = "#bb9af7",
+  constant = "#ff9e64",
+  macro = "#73daca",
+  escape = "#ff88c8",
 
   error = "#ff5c6c",
   warn = "#e0af68",
@@ -77,7 +92,201 @@ M.colors = {
     orange = 215,
     teal = 79,
     pink = 212,
+    field = 176,
+    param = 153,
+    module = 110,
+    operator = 74,
+    string = 114,
+    type = 221,
+    func = 111,
+    keyword = 183,
+    constant = 215,
+    macro = 79,
+    escape = 212,
   },
 }
+
+--- Variantes: solo lo que cambia respecto a `base`. Cada una es un colorscheme.
+M.variants = {
+  kitty_transparent = {},
+
+  -- Catppuccin Mocha: los mismos colores que la terminal.
+  kitty_mocha = {
+    fg = "#cdd6f4",
+    fg_dim = "#a6adc8",
+    comment = "#7f849c",
+    fg_muted = "#7f849c",
+    line_nr = "#585b70",
+    border = "#45475a",
+    whitespace = "#45475a",
+    guide = "#2a2b3c",
+    black = "#11111b",
+    surface = "#181825",
+    cursorline = "#1e1e2e",
+    raised = "#313244",
+    selection = "#45475a",
+    red = "#f38ba8",
+    green = "#a6e3a1",
+    yellow = "#f9e2af",
+    blue = "#89b4fa",
+    magenta = "#cba6f7",
+    cyan = "#89dceb",
+    orange = "#fab387",
+    teal = "#94e2d5",
+    pink = "#f5c2e7",
+    warn = "#f9e2af",
+    info = "#89b4fa",
+    hint = "#94e2d5",
+    ok = "#a6e3a1",
+    string = "#a6e3a1",
+    type = "#f9e2af",
+    func = "#89b4fa",
+    keyword = "#cba6f7",
+    constant = "#fab387",
+    macro = "#94e2d5",
+    escape = "#f38ba8",
+    field = "#f5c2e7",
+    param = "#ee99a0",
+    module = "#9399b2",
+    operator = "#7fbccb",
+  },
+
+  -- Rosé Pine: cálida y con pocos tonos.
+  kitty_rose = {
+    fg = "#e0def4",
+    fg_dim = "#a5a1bf",
+    comment = "#817c9c",
+    fg_muted = "#817c9c",
+    line_nr = "#5b5775",
+    border = "#524f67",
+    whitespace = "#403d52",
+    guide = "#2a2738",
+    black = "#191724",
+    surface = "#1c1929",
+    cursorline = "#21202e",
+    raised = "#2f2b42",
+    selection = "#403d52",
+    red = "#eb6f92",
+    green = "#8fc7a6",
+    yellow = "#f6c177",
+    blue = "#6fb3cf",
+    magenta = "#c4a7e7",
+    cyan = "#9ccfd8",
+    orange = "#ea9a97",
+    teal = "#9ccfd8",
+    pink = "#ebbcba",
+    warn = "#f6c177",
+    info = "#9ccfd8",
+    hint = "#c4a7e7",
+    ok = "#8fc7a6",
+    string = "#f6c177",
+    type = "#9ccfd8",
+    func = "#ebbcba",
+    keyword = "#4fa3c7",
+    constant = "#eb6f92",
+    macro = "#95d1a8",
+    escape = "#eb6f92",
+    field = "#d3c7ea",
+    param = "#c08cf0",
+    module = "#908caa",
+    operator = "#7f93b5",
+  },
+
+  -- Kanagawa: tinta y tonos de tierra, la más tranquila.
+  kitty_kanagawa = {
+    fg = "#dcd7ba",
+    fg_dim = "#a6a69c",
+    comment = "#858079",
+    fg_muted = "#858079",
+    line_nr = "#5c5c6b",
+    border = "#54546d",
+    whitespace = "#3f3f52",
+    guide = "#2a2a37",
+    black = "#16161d",
+    surface = "#1a1a22",
+    cursorline = "#22222d",
+    raised = "#2d2d3d",
+    selection = "#363646",
+    red = "#e46876",
+    green = "#98bb6c",
+    yellow = "#e6c384",
+    blue = "#7e9cd8",
+    magenta = "#a48dcb",
+    cyan = "#7fb4ca",
+    orange = "#ffa066",
+    teal = "#7aa89f",
+    pink = "#d27e99",
+    warn = "#ff9e3b",
+    info = "#7fb4ca",
+    hint = "#7aa89f",
+    ok = "#98bb6c",
+    string = "#98bb6c",
+    type = "#7ab8a6",
+    func = "#7e9cd8",
+    keyword = "#b48ad6",
+    constant = "#ffa066",
+    macro = "#e46876",
+    escape = "#d27e99",
+    field = "#e6c384",
+    param = "#e0a0a0",
+    module = "#9a9bb0",
+    operator = "#c0a36e",
+  },
+
+  -- Drácula: la más viva y con más contraste.
+  kitty_dracula = {
+    fg = "#f8f8f2",
+    fg_dim = "#b0b4c8",
+    comment = "#7f8bb8",
+    fg_muted = "#7f86a3",
+    line_nr = "#565b78",
+    border = "#4d5270",
+    whitespace = "#44475a",
+    guide = "#2a2c3a",
+    black = "#15161e",
+    surface = "#1a1b26",
+    cursorline = "#21222c",
+    raised = "#2d2f3e",
+    selection = "#44475a",
+    red = "#ff6e6e",
+    green = "#50fa7b",
+    yellow = "#f1fa8c",
+    blue = "#8be9fd",
+    magenta = "#bd93f9",
+    cyan = "#8be9fd",
+    orange = "#ffb86c",
+    teal = "#69e8c8",
+    pink = "#ff79c6",
+    error = "#ff5555",
+    warn = "#ffb86c",
+    info = "#8be9fd",
+    hint = "#69e8c8",
+    ok = "#50fa7b",
+    string = "#f1fa8c",
+    type = "#8be9fd",
+    func = "#50fa7b",
+    keyword = "#ff79c6",
+    constant = "#bd93f9",
+    macro = "#69e8c8",
+    escape = "#ff79c6",
+    field = "#d6c8f5",
+    param = "#ffb86c",
+    module = "#9aa3c7",
+    operator = "#d98cb8",
+  },
+}
+
+--- Colores activos. La tabla es siempre la misma; `use` cambia su contenido.
+M.colors = {}
+
+---@param name string  una clave de `M.variants`
+function M.use(name)
+  for key, value in pairs(vim.tbl_extend("force", base, M.variants[name])) do
+    M.colors[key] = value
+  end
+  return M.colors
+end
+
+M.use("kitty_transparent")
 
 return M

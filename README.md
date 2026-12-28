@@ -34,6 +34,18 @@ Sin el módulo Lua (mismo resultado):
 
 El nombre del colorscheme sigue siendo **`kitty_transparent`** (`:colorscheme kitty_transparent`).
 
+## Variantes
+
+| Colorscheme | Carácter |
+| --- | --- |
+| `kitty_transparent` | Tonos fríos, la original |
+| `kitty_dracula` | Viva, con mucho contraste |
+| `kitty_mocha` | Pastel, a juego con Catppuccin Mocha |
+| `kitty_rose` | Cálida, basada en Rosé Pine |
+| `kitty_kanagawa` | Tranquila, con tonos tierra |
+
+Se activan con `:colorscheme kitty_dracula`. Todas comparten los mismos estilos; solo cambian los colores.
+
 ## Kitty
 
 Ejemplo en `kitty.conf`:
@@ -47,11 +59,11 @@ Neovim no dibuja color de fondo en `Normal`; lo que se ve detrás lo controla la
 
 ## Plugins
 
-Incluye estilos para blink.cmp, snacks.nvim, flash.nvim, which-key, gitsigns, noice, telescope, render-markdown y endpoint.nvim, además de los colores de la terminal integrada.
+Incluye estilos para blink.cmp, snacks.nvim, flash.nvim, which-key, gitsigns, noice, telescope y render-markdown, además de los colores de la terminal integrada.
 
 El tema de lualine se detecta solo con `theme = "auto"`.
 
-Los colores se cambian en `lua/kitty_transparent/palette.lua`.
+Los colores se cambian en `lua/kitty_transparent/palette.lua`: `base` es la original y `variants`, lo que cambia en cada variante.
 
 ## GitHub
 
